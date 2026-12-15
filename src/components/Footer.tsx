@@ -15,6 +15,11 @@ export function Footer() {
               © {currentYear} {personal.name}. {t('footer.copyright')}
             </p>
           </div>
+          <nav aria-label="Site" className="flex gap-4 text-sm mb-4 md:mb-0">
+            <a href="/about/" className="hover:underline">About</a>
+            <a href="/contact/" className="hover:underline">Contact</a>
+            <a href="/terms/" className="hover:underline">Terms</a>
+          </nav>
           <div className="text-sm text-primary-foreground/80">
             {t('footer.builtWith')}
           </div>

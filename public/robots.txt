@@ -1,14 +1,11 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# Crawl policy for https://diegowhite99.netlify.app
+# Content Signals (https://contentsignals.org):
+#   search   = may be indexed and shown in search results
+#   ai-input = may be used as input to AI answers (RAG, grounding)
+#   ai-train = may NOT be used to train or fine-tune AI models
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+
+Sitemap: https://diegowhite99.netlify.app/sitemap.xml

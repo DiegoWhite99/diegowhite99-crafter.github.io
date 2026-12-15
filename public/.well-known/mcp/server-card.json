@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "diegowhite99-portfolio",
+  "title": "Diego Castelblanco — Portfolio",
+  "description": "Read-only MCP server exposing Diego Castelblanco's professional profile, projects, skills and public contact details.",
+  "serverInfo": {
+    "name": "diegowhite99-portfolio",
+    "title": "Diego Castelblanco — Portfolio",
+    "version": "1.0.0"
+  },
+  "websiteUrl": "https://diegowhite99.netlify.app/",
+  "documentationUrl": "https://diegowhite99.netlify.app/llms.txt",
+  "endpoint": "https://diegowhite99.netlify.app/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://diegowhite99.netlify.app/mcp"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://diegowhite99.netlify.app/mcp" }
+  ],
+  "authentication": { "required": false },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "tools": [
+    { "name": "get_profile", "description": "Professional profile: name, title, summary, experience, location and CV link." },
+    { "name": "list_projects", "description": "Portfolio projects with description, technologies, repository and demo links." },
+    { "name": "get_skills", "description": "Technical skills grouped by category." },
+    { "name": "get_contact_info", "description": "Public contact details and social profiles." }
+  ]
+}

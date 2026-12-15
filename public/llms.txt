@@ -1,0 +1,27 @@
+# Diego Castelblanco — Portfolio
+
+> Personal portfolio of Diego Castelblanco, Software Development Technologist and Systems Engineering student based in Bogotá, Colombia. Frontend web development (HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS), backend scripting with Python and Node.js, SQL, Linux and ETL data processing. Available in English and Spanish.
+
+## Pages
+
+- [Home (Markdown)](https://diegowhite99.netlify.app/index.md): Full portfolio — profile, projects, skills and contact — as Markdown
+- [About](https://diegowhite99.netlify.app/about/): Background and experience
+- [Contact](https://diegowhite99.netlify.app/contact/): Email, phone, location and social profiles
+- [Terms](https://diegowhite99.netlify.app/terms/): Terms of use and privacy notice
+
+## Projects
+
+- [Web Site Portfolio](https://ajuliettealturas.com): Commercial portfolio of certified work-at-height courses (HTML, CSS, JavaScript, Tailwind CSS) — [code](https://github.com/smed-technology/ajuliettealturas.com)
+- [SMED Technology Website](https://github.com/DiegoWhite99/SMED-TECHNOLOGY): Website with contact, e-commerce and GLPI process integration (Node.js, MySQL, Bootstrap)
+- [Agricultural recommendation system](https://colab.research.google.com/drive/1YmMVqwUCMd5Io9NIrRBbIvrLUIn_uLcv?usp=sharing): Connects small farmers in Boyacá with agricultural associations (Python, pandas, scikit-learn)
+
+## Agent access
+
+- [MCP server card](https://diegowhite99.netlify.app/.well-known/mcp/server-card.json): Read-only MCP server at https://diegowhite99.netlify.app/mcp (tools: get_profile, list_projects, get_skills, get_contact_info)
+- [Sitemap](https://diegowhite99.netlify.app/sitemap.xml)
+
+## Optional
+
+- [GitHub](https://github.com/DiegoWhite99)
+- [LinkedIn](https://linkedin.com/in/diegowhite99)
+- [CV](https://drive.google.com/file/d/15Wr9oDVzbKi9GsC75nAL1ttA2uIgSEt9/view?usp=sharing)

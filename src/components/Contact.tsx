@@ -175,7 +175,15 @@ export function Contact() {
             {/* Contact Form */}
             <Card className="shadow-large border-border/50">
               <CardContent className="p-8">
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-6"
+                  {...{
+                    toolname: 'send_contact_message',
+                    tooldescription:
+                      'Send a message to Diego Castelblanco through the portfolio contact form. Requires the sender name, a valid reply email and the message text.',
+                  }}
+                >
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">
                       {t('contact.name')}
