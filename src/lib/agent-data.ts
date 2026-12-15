@@ -30,7 +30,7 @@ export function listProjects(lang?: string) {
     description: p.description,
     technologies: p.technologies,
     repository: p.github,
-    demo: "demo" in p ? p.demo : undefined,
+    demo: "demo" in p && p.demo && p.demo !== "#" ? p.demo : undefined,
   }));
 }
 

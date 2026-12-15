@@ -1,6 +1,6 @@
 # Diego Castelblanco — Portfolio
 
-> Personal portfolio of Diego Castelblanco, Software Development Technologist and Systems Engineering student based in Bogotá, Colombia. Frontend web development (HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS), backend scripting with Python and Node.js, SQL, Linux and ETL data processing. Available in English and Spanish.
+> Personal portfolio of Diego Castelblanco, Systems Engineer based in Bogotá, Colombia: web development (HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS), backend (Node.js, Python, SQL), Linux, Docker and automation (n8n), and applied AI and robotics (ROS 2, ORB-SLAM3, WebRTC, conversational AI). Available in English and Spanish.
 
 ## Pages
 
@@ -11,9 +11,14 @@
 
 ## Projects
 
-- [Web Site Portfolio](https://ajuliettealturas.com): Commercial portfolio of certified work-at-height courses (HTML, CSS, JavaScript, Tailwind CSS) — [code](https://github.com/smed-technology/ajuliettealturas.com)
-- [SMED Technology Website](https://github.com/DiegoWhite99/SMED-TECHNOLOGY): Website with contact, e-commerce and GLPI process integration (Node.js, MySQL, Bootstrap)
-- [Agricultural recommendation system](https://colab.research.google.com/drive/1YmMVqwUCMd5Io9NIrRBbIvrLUIn_uLcv?usp=sharing): Connects small farmers in Boyacá with agricultural associations (Python, pandas, scikit-learn)
+- [Ajuliette Alturas](https://ajuliettealturas.com): Commercial portfolio of certified work-at-height courses — [code](https://github.com/smed-technology/ajuliettealturas.com)
+- [Robotics & Applied AI — Unitree Go2](https://github.com/DiegoWhite99/Unitreego2): SLAM and navigation with ORB-SLAM3 on ROS 2, conversational AI via WebRTC
+- [Internal Services Server — SMED Technology](https://github.com/DiegoWhite99/CRM-SMED): Self-hosted Linux server with Docker, n8n, Ollama and Tailscale
+- [SMED Technology Website](https://github.com/DiegoWhite99/SMED-TECHNOLOGY): Contact, e-commerce and GLPI process integration
+- [ETL — Data Analysis Pipeline](https://github.com/DiegoWhite99/ETL): Python and SQL pipeline for data cleanup and reporting
+- [Kenko Wellness](https://github.com/DiegoWhite99/Kenko-Wellness): Laravel platform with memberships and class scheduling
+- [SMED Chatbot](https://github.com/DiegoWhite99/ChatBoot-Smed): Automated customer inquiries and support flows
+- [Bank UI — Frontend Simulation](https://github.com/DiegoWhite99/Banco-C-T): Responsive online banking dashboard interface
 
 ## Agent access
 
@@ -24,4 +29,4 @@
 
 - [GitHub](https://github.com/DiegoWhite99)
 - [LinkedIn](https://linkedin.com/in/diegowhite99)
-- [CV](https://drive.google.com/file/d/15Wr9oDVzbKi9GsC75nAL1ttA2uIgSEt9/view?usp=sharing)
+- [CV](https://drive.google.com/file/d/11uOBl2ulEVZqe71xG5nPw0Mq2UtiyItg/view?usp=drive_link)
