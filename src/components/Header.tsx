@@ -51,7 +51,10 @@ export function Header() {
             alt=""
             className="h-8 w-8 rounded-full border-2 border-primary/40 object-cover transition-colors group-hover:border-primary"
           />
-          <span className="type-wide whitespace-nowrap text-[0.8rem] font-extrabold tracking-tight sm:text-[0.95rem]">{personal.name}</span>
+          <span className="type-wide whitespace-nowrap text-[0.8rem] font-extrabold tracking-tight sm:text-[0.95rem]">
+            <span className="lg:hidden">{personal.name.replace(' Fernando', '')}</span>
+            <span className="hidden lg:inline">{personal.name}</span>
+          </span>
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-7 text-[0.95rem] md:flex">

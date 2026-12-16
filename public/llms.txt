@@ -1,6 +1,6 @@
-# Diego Castelblanco — Portfolio
+# Diego Fernando Castelblanco — Portfolio
 
-> Personal portfolio of Diego Castelblanco, Systems Engineer based in Bogotá, Colombia: web development (HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS), backend (Node.js, Python, SQL), Linux, Docker and automation (n8n), applied AI and robotics (ROS 2, ORB-SLAM3, WebRTC, local LLMs with Ollama) and secure self-hosted infrastructure. Currently AI Agent at Divergency IA (CUN) and studying a Specialization in Cybersecurity. Available in English and Spanish.
+> Personal portfolio of Diego Fernando Castelblanco Jimenez (Diego Castelblanco), Systems Engineer based in Bogotá, Colombia: web development (HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS), backend (Node.js, Python, SQL), Linux, Docker and automation (n8n), applied AI and robotics (ROS 2, ORB-SLAM3, WebRTC, local LLMs with Ollama) and secure self-hosted infrastructure. Currently AI Agent at Divergency IA (CUN) and studying a Specialization in Cybersecurity. Available in English and Spanish.
 
 ## Pages
 

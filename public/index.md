@@ -1,7 +1,8 @@
-# Diego Castelblanco — Systems Engineer
+# Diego Fernando Castelblanco — Systems Engineer
 
 Systems Engineer with experience in frontend and backend web development, IT support, Linux systems administration, databases, and automation. Currently working as an AI Agent at Divergency IA – CUN, developing applied robotics and AI projects with ROS 2, computer vision (ORB-SLAM3), and conversational AI integrated into robotic platforms (Unitree Go2).
 
+- Full name: Diego Fernando Castelblanco Jimenez
 - Website: https://diegowhite99.netlify.app/
 - CV: https://diegowhite99.netlify.app/Diego_Fernando_Castelblanco_CV.pdf
 - Location: Bogotá, Colombia

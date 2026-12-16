@@ -73,7 +73,7 @@ export interface PortfolioConfig {
 const content = {
   en: {
     personal: {
-      name: "Diego Castelblanco",
+      name: "Diego Fernando Castelblanco",
       title: "Systems Engineer",
       subtitle: "Building ideas with code, automation, and AI",
       greeting: "Hello, I'm",
@@ -81,7 +81,7 @@ const content = {
       cvUrl: "/Diego_Fernando_Castelblanco_CV.pdf"
     },
     about: {
-      description: "Systems Engineer with experience in frontend and backend web development, IT support, Linux systems administration, databases, and automation. Currently working as an AI Agent at Divergency IA – CUN, developing applied robotics and AI projects with ROS 2, computer vision (ORB-SLAM3), and conversational AI integrated into robotic platforms (Unitree Go2).",
+      description: "I'm Diego Fernando Castelblanco Jimenez, a Systems Engineer with experience in frontend and backend web development, IT support, Linux systems administration, databases, and automation. Currently working as an AI Agent at Divergency IA – CUN, developing applied robotics and AI projects with ROS 2, computer vision (ORB-SLAM3), and conversational AI integrated into robotic platforms (Unitree Go2).",
       experience: "My journey in software development started with a curiosity about how systems and applications work behind the scenes. Today, as a Systems Engineer, I build web applications, automation pipelines, and AI-driven robotics projects — always focused on clarity, scalability, and practical results.",
       highlights: [
         {
@@ -320,7 +320,7 @@ const content = {
   },
   es: {
     personal: {
-      name: "Diego Castelblanco",
+      name: "Diego Fernando Castelblanco",
       title: "Ingeniero de Sistemas",
       subtitle: "Construyendo ideas con código, automatización e IA",
       greeting: "Hola, soy",
@@ -328,7 +328,7 @@ const content = {
       cvUrl: "/Diego_Fernando_Castelblanco_CV.pdf"
     },
     about: {
-      description: "Ingeniero de Sistemas con experiencia en desarrollo web frontend y backend, soporte IT, administración de sistemas Linux, bases de datos y automatización. Actualmente trabajo como AI Agent en Divergency IA – CUN, desarrollando proyectos aplicados de robótica e IA con ROS 2, visión por computadora (ORB-SLAM3) e IA conversacional integrada en plataformas robóticas (Unitree Go2).",
+      description: "Soy Diego Fernando Castelblanco Jimenez, Ingeniero de Sistemas con experiencia en desarrollo web frontend y backend, soporte IT, administración de sistemas Linux, bases de datos y automatización. Actualmente trabajo como AI Agent en Divergency IA – CUN, desarrollando proyectos aplicados de robótica e IA con ROS 2, visión por computadora (ORB-SLAM3) e IA conversacional integrada en plataformas robóticas (Unitree Go2).",
       experience: "Mi camino en el desarrollo de software comenzó con la curiosidad por entender cómo funcionan los sistemas detrás de escena. Hoy, como Ingeniero de Sistemas, construyo aplicaciones web, pipelines de automatización y proyectos de robótica impulsados por IA — siempre enfocado en claridad, escalabilidad y resultados prácticos.",
       highlights: [
         {
@@ -569,7 +569,7 @@ const content = {
 
 export const portfolioConfig: PortfolioConfig = {
   personal: {
-    name: "Diego Castelblanco",
+    name: "Diego Fernando Castelblanco",
     title: "Systems Engineer",
     subtitle: "Building ideas with code, automation, and AI",
     greeting: "Hello, I'm",

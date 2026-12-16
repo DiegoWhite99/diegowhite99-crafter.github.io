@@ -1,6 +1,6 @@
-# About Diego Castelblanco
+# About Diego Fernando Castelblanco
 
-Systems Engineer based in Bogotá, Colombia, with experience in frontend and backend web development, IT support, Linux systems administration, databases, and automation. Currently working as an AI Agent at Divergency IA – CUN, developing applied robotics and AI projects with ROS 2, computer vision (ORB-SLAM3), and conversational AI integrated into robotic platforms (Unitree Go2).
+Diego Fernando Castelblanco Jimenez is a Systems Engineer based in Bogotá, Colombia, with experience in frontend and backend web development, IT support, Linux systems administration, databases, and automation. Currently working as an AI Agent at Divergency IA – CUN, developing applied robotics and AI projects with ROS 2, computer vision (ORB-SLAM3), and conversational AI integrated into robotic platforms (Unitree Go2).
 
 My journey in software development started with a curiosity about how systems and applications work behind the scenes. Today, as a Systems Engineer, I build web applications, automation pipelines, and AI-driven robotics projects — always focused on clarity, scalability, and practical results.
 
