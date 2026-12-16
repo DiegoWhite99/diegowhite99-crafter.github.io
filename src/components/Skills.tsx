@@ -36,7 +36,7 @@ function CategoryTile({ title, icon: Icon, skills, index }: {
 }) {
   const [ref, inView] = useInView<HTMLDivElement>(0.25);
   return (
-    <Reveal delay={(index % 2) * 100} className="rounded-[1.75rem] bg-background p-6 md:p-8">
+    <Reveal delay={(index % 2) * 100} className="rounded-[1.75rem] bg-surface p-6 md:p-8">
       <div ref={ref} data-in-view={inView}>
         <h3 className="flex items-center gap-3 text-[1.25rem] font-bold tracking-[-0.02em]">
           <span className="icon-tile h-10 w-10">
@@ -70,7 +70,7 @@ export function Skills() {
   const categoryKey = (title: string) => title.toLowerCase().replace(/\s+/g, '').replace(/&/g, '');
 
   return (
-    <section id="skills" className="bg-surface py-24 md:py-32">
+    <section id="skills" className="py-24 md:py-32">
       <div className="container mx-auto px-6">
         <SectionHeader title={t('skills.title')} lead={t('skills.lead')} />
 

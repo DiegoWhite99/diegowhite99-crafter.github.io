@@ -4,7 +4,7 @@ import {
   siPostgresql, siLinux, siGit, siDocker, siN8n, siTailscale, siRos, siWebrtc, siOpencv, siOllama,
   siMysql, siMariadb, siPandas, siLaravel, siPhp, siNvidia, siEspressif, siStreamlit, siPwa,
   siGooglegemini, siFirebase, siClaude, siFlask, siSqlite, siGooglecloud, siKotlin, siNetlify,
-  siJupyter, siBootstrap, siCplusplus,
+  siJupyter, siBootstrap, siCplusplus, siTensorflow, siWordpress, siNextcloud, siCloudflare,
 } from 'simple-icons';
 import {
   Cloud, Eye, Workflow, MessageSquare, Ticket, Sigma, Map, ScanEye, Mic, Terminal, Cpu, Database,
@@ -20,6 +20,7 @@ const BRANDS: Record<string, SimpleIcon> = {
   'nvidia jetson': siNvidia, esp32: siEspressif, streamlit: siStreamlit, pwa: siPwa, gemini: siGooglegemini,
   firebase: siFirebase, claude: siClaude, flask: siFlask, sqlite: siSqlite, 'google cloud speech': siGooglecloud,
   kotlin: siKotlin, netlify: siNetlify, jupyter: siJupyter, bootstrap: siBootstrap, 'c++': siCplusplus,
+  tensorflow: siTensorflow, wordpress: siWordpress, nextcloud: siNextcloud, cloudflare: siCloudflare,
 };
 
 const GENERIC: Record<string, LucideIcon> = {

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { content, portfolioConfig } from '@/config/portfolio';
+import { experience } from '@/config/experience';
 
 export type Lang = 'en' | 'es';
 
@@ -110,6 +111,23 @@ export const COMMANDS: Record<string, Command> = {
         </>
       );
     },
+  },
+  experience: {
+    describe: { en: 'where I have worked', es: 'dónde he trabajado' },
+    run: (_a, { lang }) => (
+      <>
+        {experience[lang].jobs.map((j) => (
+          <span key={j.org + j.period}>
+            <Dim>{j.period}</Dim>
+            {'\n  '}
+            <Hi>{j.role}</Hi> <span className="text-[#3CCBFF]">@ {j.org}</span>
+            {'\n  '}
+            <Ok>{j.metric.value}</Ok> {j.metric.label}
+            {'\n'}
+          </span>
+        ))}
+      </>
+    ),
   },
   skills: {
     describe: { en: 'skills with self-assessed level', es: 'habilidades con nivel autoevaluado' },

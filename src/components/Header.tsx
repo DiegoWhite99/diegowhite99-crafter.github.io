@@ -4,7 +4,7 @@ import { Moon, Sun, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { usePortfolioContent } from '@/hooks/use-portfolio-content';
 
-const SECTIONS = ['about', 'stack', 'projects', 'skills', 'contact'] as const;
+const SECTIONS = ['about', 'experience', 'projects', 'stack', 'skills', 'contact'] as const;
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
