@@ -1,24 +1,35 @@
 # Diego Castelblanco — Portfolio
 
-> Personal portfolio of Diego Castelblanco, Systems Engineer based in Bogotá, Colombia: web development (HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS), backend (Node.js, Python, SQL), Linux, Docker and automation (n8n), and applied AI and robotics (ROS 2, ORB-SLAM3, WebRTC, conversational AI). Available in English and Spanish.
+> Personal portfolio of Diego Castelblanco, Systems Engineer based in Bogotá, Colombia: web development (HTML, CSS, JavaScript, TypeScript, React, Tailwind CSS), backend (Node.js, Python, SQL), Linux, Docker and automation (n8n), applied AI and robotics (ROS 2, ORB-SLAM3, WebRTC, local LLMs with Ollama) and secure self-hosted infrastructure. Currently AI Agent at Divergency IA (CUN) and studying a Specialization in Cybersecurity. Available in English and Spanish.
 
 ## Pages
 
 - [Home (Markdown)](https://diegowhite99.netlify.app/index.md): Full portfolio — profile, projects, skills and contact — as Markdown
-- [About](https://diegowhite99.netlify.app/about/): Background and experience
+- [About](https://diegowhite99.netlify.app/about/): Background, work experience and education
 - [Contact](https://diegowhite99.netlify.app/contact/): Email, phone, location and social profiles
 - [Terms](https://diegowhite99.netlify.app/terms/): Terms of use and privacy notice
 
 ## Projects
 
+- [Autonomous delivery robot](https://github.com/DiegoWhite99/Navegation-systema-robot-divelery-): Autonomous delivery robot on an NVIDIA Jetson Orin Nano with ROS 2 Jazzy: 2D lidar and 3D depth-camera mapping, frontier exploration, YOLO11 object detection on the GPU and a web control console
+- [WikiIA](https://wikiia-bl3pec2wdfzvcxdg9jq5aw.streamlit.app/): An encyclopedia of AI models: almost 1,000 models from 85 companies, ranked with real benchmarks, filterable by use and country, with an AI guide that recommends a model — [code](https://github.com/DiegoWhite99/WikiIA)
+- [Píxel, voice assistant](https://pixelassitance.web.app): Voice assistant with a robot face, built for a tech fair — [code](https://github.com/DiegoWhite99/Pixel)
+- [AI Hardware Matrix](https://diegowhite99.github.io/Matriz/): Hardware comparison for industrial AI with an agent that writes selection reports for each use case — [code](https://github.com/DiegoWhite99/Matriz)
+- [AGATA, talent selection](https://diegowhite99.pythonanywhere.com/): Talent-selection experiment that reads résumés with AI (Groq) and combines them with an astrological affinity analysis between candidate, leader and company to rank applicants — [code](https://github.com/DiegoWhite99/AGATA)
+- [Robot BANG](https://github.com/DiegoWhite99/Robot_Bang): Voice chatbot robot with the five guides of CUN's BANG innovation method: streaming speech recognition and synthesis, an animated face on a TFT screen and servos that gesture in sync
+- [Quiromancia AI](https://github.com/DiegoWhite99/Quiromancia--DIvergency): Kiosk that reads the palm of your hand with AI: the person opens their hand and in under a minute hears the reading and gets it on WhatsApp
+- [Robotics & Applied AI — Unitree Go2](https://github.com/DiegoWhite99/Unitreego2): SLAM and autonomous navigation project with the Unitree Go2 robot
+- [Internal Services Server — SMED Technology](https://github.com/DiegoWhite99/CRM-SMED): Deployed and maintain a self-hosted Linux server (CasaOS) running Docker, n8n, Ollama, and MariaDB, with secure remote access via Tailscale — powering internal automation and a custom Telegram AI agent
+- [Divergency laser engraver](https://diegowhite99.github.io/Laserpackert/): Bridge between a web landing page and LaserPecker Design Space, which has no API: it generates one engraving project per name, with QR sign-up and a queue for live events — [code](https://github.com/DiegoWhite99/Laserpackert)
+- [Robotics lab inventory](https://github.com/DiegoWhite99/Inventario-lab-robotica): Inventory and equipment-loan app for the Divergency AI robotics lab, with the same interface running locally on Python and SQLite or online on Netlify
 - [Ajuliette Alturas](https://ajuliettealturas.com): Commercial portfolio of certified work-at-height courses — [code](https://github.com/smed-technology/ajuliettealturas.com)
-- [Robotics & Applied AI — Unitree Go2](https://github.com/DiegoWhite99/Unitreego2): SLAM and navigation with ORB-SLAM3 on ROS 2, conversational AI via WebRTC
-- [Internal Services Server — SMED Technology](https://github.com/DiegoWhite99/CRM-SMED): Self-hosted Linux server with Docker, n8n, Ollama and Tailscale
-- [SMED Technology Website](https://github.com/DiegoWhite99/SMED-TECHNOLOGY): Contact, e-commerce and GLPI process integration
-- [ETL — Data Analysis Pipeline](https://github.com/DiegoWhite99/ETL): Python and SQL pipeline for data cleanup and reporting
-- [Kenko Wellness](https://github.com/DiegoWhite99/Kenko-Wellness): Laravel platform with memberships and class scheduling
-- [SMED Chatbot](https://github.com/DiegoWhite99/ChatBoot-Smed): Automated customer inquiries and support flows
-- [Bank UI — Frontend Simulation](https://github.com/DiegoWhite99/Banco-C-T): Responsive online banking dashboard interface
+- [SMED Technology Website](https://www.smedtech.com.co): Design and development of the SMED Technology website, featuring contact, e-commerce, and process integration through GLPI
+- [ETL — Data Analysis Pipeline](https://github.com/DiegoWhite99/ETL): An ETL pipeline built with Python and SQL to extract, transform, and load data for analysis — automating cleanup and reporting over structured datasets
+- [Operations research: technician scheduling](https://github.com/DiegoWhite99/Investigacion_Operaciones): Optimization model that assigns maintenance jobs to technicians by skill and workload, with sensitivity analysis in Jupyter
+- [Kenko Wellness](https://github.com/DiegoWhite99/Kenko-Wellness): Web platform for a health and martial-arts wellness project, built with Laravel (Blade) — memberships, class scheduling, and a clean member-facing experience
+- [SMED Chatbot](https://github.com/DiegoWhite99/ChatBoot-Smed): A conversational chatbot for SMED Technology that automates customer inquiries and support flows, integrating scripted and AI-assisted responses
+- [Cue and Dash robots](https://github.com/DiegoWhite99/Robots-with-Cue-and-Dasch-): Control of Wonder Workshop Dash and Cue robots from Python, a local web app and AI-driven routines
+- [Bank UI — Frontend Simulation](https://github.com/DiegoWhite99/Banco-C-T): A responsive web interface simulating an online banking dashboard, focused on layout, componentization, and a polished, accessible UI
 
 ## Agent access
 

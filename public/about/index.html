@@ -4,24 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — Diego Castelblanco</title>
-  <meta name="description" content="About Diego Castelblanco, Systems Engineer in Bogotá, Colombia." />
+  <meta name="description" content="About Diego Castelblanco, Systems Engineer in Bogotá, Colombia: experience, education, skills and projects." />
   <link rel="canonical" href="https://diegowhite99.netlify.app/about/" />
   <link rel="alternate" type="text/markdown" href="/about/index.md" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
   <style>
-    :root{--paper:#F1F2EE;--ink:#1C2321;--muted:#555E5A;--line:#B9BDB5;--laser:#C2203A}
-    @media (prefers-color-scheme:dark){:root{--paper:#1A1F1D;--ink:#E4E7E1;--muted:#9AA39E;--line:#333A37;--laser:#FF5468}}
-    body{font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;max-width:44rem;margin:0 auto;padding:1.5rem 1.5rem 4rem;line-height:1.65;color:var(--ink);background:var(--paper)}
-    a{color:inherit;text-underline-offset:4px}a:hover{color:var(--laser)}
-    :focus-visible{outline:2px solid var(--laser);outline-offset:3px}
-    header{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:3rem}
-    nav a{margin-right:1.25rem;text-decoration:none}nav a:first-child{font-stretch:125%;font-weight:800}
-    h1{font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.015em;margin:0 0 1.5rem}
-    h2{font-size:1.125rem;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:.4rem;margin-top:2.5rem}
-    address{font-style:normal}
-    footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}
+    :root{--bg:#FFFFFF;--surface:#F5F5F7;--ink:#1D1D1F;--muted:#6E6E73;--line:#E5E5EA;--accent:#0099D1}
+    @media (prefers-color-scheme:dark){:root{--bg:#000000;--surface:#161617;--ink:#F5F5F7;--muted:#A1A1A6;--line:#2C2C2E;--accent:#0AD2FF}}
+    body{font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;max-width:44rem;margin:0 auto;padding:1.5rem 1.5rem 4rem;line-height:1.65;color:var(--ink);background:var(--bg)}
+    a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    header{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:3.5rem}
+    nav a{margin-right:1.25rem;text-decoration:none;color:var(--ink)}nav a:hover{color:var(--accent)}nav a:first-child{font-variation-settings:'wdth' 125;font-weight:800}
+    h1{font-variation-settings:'wdth' 125;font-weight:800;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 1.25rem}
+    h1::after{content:"";display:block;width:4rem;height:3px;background:var(--accent);margin-top:1.25rem}
+    h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;margin:3rem 0 .75rem}
+    h3{font-size:1.125rem;font-weight:700;margin:1.75rem 0 .1rem}
+    .when{color:var(--muted);margin:0 0 .4rem;font-size:.95rem}
+    ul{padding-left:1.2rem}li{margin:.35rem 0}li::marker{color:var(--accent)}
+    address{font-style:normal;background:var(--surface);border-radius:1.25rem;padding:1.25rem 1.5rem}
+    footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}footer a{color:var(--muted)}
   </style>
 </head>
 <body>
@@ -34,23 +38,57 @@
     <h1>About Diego Castelblanco</h1>
     <p>Systems Engineer based in Bogotá, Colombia, with experience in frontend and backend web development, IT support, Linux systems administration, databases, and automation. Currently working as an AI Agent at Divergency IA – CUN, developing applied robotics and AI projects with ROS 2, computer vision (ORB-SLAM3), and conversational AI integrated into robotic platforms (Unitree Go2).</p>
     <p>My journey in software development started with a curiosity about how systems and applications work behind the scenes. Today, as a Systems Engineer, I build web applications, automation pipelines, and AI-driven robotics projects — always focused on clarity, scalability, and practical results.</p>
+    <h2>Experience</h2>
+    <h3>AI Agent (AI &amp; Robotics Developer) — Divergency IA (CUN)</h3>
+    <p class="when">May 2026 – present · Bogotá, Colombia</p>
+    <p>Built 10 educational AI and robotics projects in 7 months: an autonomous delivery robot (ROS, Python, TensorFlow), a laser engraver presented at ANDICOM 2026, four applied-AI solutions (Píxel voice assistant, WikiIA, Quiromancia AI and a talent-selection system) and an AI hardware matrix that picks which local model to run on given hardware. Implemented ORB-SLAM3 on ROS 2 Humble for mapping, localization and autonomous navigation of the Unitree Go2, with conversational AI over WebRTC.</p>
+    <h3>Software Developer (Freelance) — SMED Technology</h3>
+    <p class="when">Jan 2024 – present · Bogotá, Colombia</p>
+    <p>Delivered 6 software projects (2 client websites, 4 internal tools), including an internal CRM for income, expenses and clients. Deployed and runs a Linux server with 8+ Docker services: mail (Mailcow), files (Nextcloud), automation (n8n) and local AI (Ollama). Automated 100+ blog posts a year with n8n, the Gemini API and WordPress. Secured remote access with Tailscale and Cloudflare Tunnel, with no public ports open.</p>
+    <h3>IT Assistant — Eusalud</h3>
+    <p class="when">Jan 2024 – Dec 2024 · Bogotá, Colombia</p>
+    <p>Resolved about 80 first-level support tickets a week (3,000+ in 12 months), and handled preventive and corrective maintenance of computers and Linux systems.</p>
+    <h3>IT Support — Ministry of Culture of Colombia</h3>
+    <p class="when">Jan 2023 – Jan 2024 · Bogotá, Colombia</p>
+    <p>Handled about 10 support cases a day (2,000+ in the year) across 3 sites, and took part in replacing the computers of about 500 users in 12 days.</p>
+    <h3>Technical Support Intern — ETB (Empresa de Telecomunicaciones de Bogotá)</h3>
+    <p class="when">Nov 2022 – May 2023 · Bogotá, Colombia</p>
+    <p>Technical support for the premium business services contracting area: 100+ cases during the internship.</p>
+    <h2>Education</h2>
+    <ul>
+      <li><strong>Specialization in Cybersecurity</strong> — CUN (in progress, expected December 2027)</li>
+      <li><strong>Systems Engineering (professional degree)</strong> — CUN (graduated October 2026)</li>
+      <li><strong>Software Development Technologist</strong> — CUN (2025)</li>
+      <li><strong>Technical Support Technician</strong> — CUN (2024)</li>
+    </ul>
     <h2>Skills</h2>
     <ul>
       <li><strong>Frontend:</strong> JavaScript, TypeScript, React, Tailwind CSS, HTML, CSS</li>
-      <li><strong>Backend:</strong> Node.js, Python, PostgreSQL / SQL, Linux, Git</li>
-      <li><strong>Tools:</strong> Docker, AWS, n8n, Tailscale</li>
-      <li><strong>Robotics &amp; AI:</strong> ROS 2, ORB-SLAM3, WebRTC, Computer Vision</li>
+      <li><strong>Backend:</strong> Node.js, Python, FastAPI, PHP, PostgreSQL / SQL, Redis, Git</li>
+      <li><strong>Infrastructure:</strong> Linux, Docker, Nginx, Apache2, n8n, Tailscale, Cloudflare Tunnel</li>
+      <li><strong>Robotics &amp; AI:</strong> ROS 2, ORB-SLAM3, WebRTC, Ollama, NVIDIA Jetson, scikit-learn</li>
     </ul>
     <h2>Projects</h2>
     <ul>
-      <li><a href="https://ajuliettealturas.com">Ajuliette Alturas</a> — commercial portfolio of certified work-at-height courses.</li>
-      <li><a href="https://github.com/DiegoWhite99/Unitreego2">Robotics &amp; Applied AI — Unitree Go2</a> — SLAM and autonomous navigation with ORB-SLAM3 on ROS 2 and conversational AI via WebRTC.</li>
-      <li><a href="https://github.com/DiegoWhite99/CRM-SMED">Internal Services Server — SMED Technology</a> — self-hosted Linux server with Docker, n8n, Ollama and Tailscale.</li>
-      <li><a href="https://github.com/DiegoWhite99/SMED-TECHNOLOGY">SMED Technology Website</a> — contact, e-commerce and GLPI process integration.</li>
-      <li><a href="https://github.com/DiegoWhite99/ETL">ETL — Data Analysis Pipeline</a> — Python and SQL pipeline for data cleanup and reporting.</li>
-      <li><a href="https://github.com/DiegoWhite99/Kenko-Wellness">Kenko Wellness</a> — Laravel platform with memberships and class scheduling.</li>
-      <li><a href="https://github.com/DiegoWhite99/ChatBoot-Smed">SMED Chatbot</a> — automated customer inquiries and support flows.</li>
-      <li><a href="https://github.com/DiegoWhite99/Banco-C-T">Bank UI — Frontend Simulation</a> — responsive online banking dashboard interface.</li>
+      <li><a href="https://github.com/DiegoWhite99/Navegation-systema-robot-divelery-">Autonomous delivery robot</a> — Autonomous delivery robot on an NVIDIA Jetson Orin Nano with ROS 2 Jazzy: 2D lidar and 3D depth-camera mapping, frontier exploration, YOLO11 object detection on the GPU and a web control console.</li>
+      <li><a href="https://wikiia-bl3pec2wdfzvcxdg9jq5aw.streamlit.app/">WikiIA</a> — An encyclopedia of AI models: almost 1,000 models from 85 companies, ranked with real benchmarks, filterable by use and country, with an AI guide that recommends a model.</li>
+      <li><a href="https://pixelassitance.web.app">Píxel, voice assistant</a> — Voice assistant with a robot face, built for a tech fair.</li>
+      <li><a href="https://diegowhite99.github.io/Matriz/">AI Hardware Matrix</a> — Hardware comparison for industrial AI with an agent that writes selection reports for each use case.</li>
+      <li><a href="https://diegowhite99.pythonanywhere.com/">AGATA, talent selection</a> — Talent-selection experiment that reads résumés with AI (Groq) and combines them with an astrological affinity analysis between candidate, leader and company to rank applicants.</li>
+      <li><a href="https://github.com/DiegoWhite99/Robot_Bang">Robot BANG</a> — Voice chatbot robot with the five guides of CUN's BANG innovation method: streaming speech recognition and synthesis, an animated face on a TFT screen and servos that gesture in sync.</li>
+      <li><a href="https://github.com/DiegoWhite99/Quiromancia--DIvergency">Quiromancia AI</a> — Kiosk that reads the palm of your hand with AI: the person opens their hand and in under a minute hears the reading and gets it on WhatsApp.</li>
+      <li><a href="https://github.com/DiegoWhite99/Unitreego2">Robotics &amp; Applied AI — Unitree Go2</a> — SLAM and autonomous navigation project with the Unitree Go2 robot.</li>
+      <li><a href="https://github.com/DiegoWhite99/CRM-SMED">Internal Services Server — SMED Technology</a> — Deployed and maintain a self-hosted Linux server (CasaOS) running Docker, n8n, Ollama, and MariaDB, with secure remote access via Tailscale — powering internal automation and a custom Telegram AI agent.</li>
+      <li><a href="https://diegowhite99.github.io/Laserpackert/">Divergency laser engraver</a> — Bridge between a web landing page and LaserPecker Design Space, which has no API: it generates one engraving project per name, with QR sign-up and a queue for live events.</li>
+      <li><a href="https://github.com/DiegoWhite99/Inventario-lab-robotica">Robotics lab inventory</a> — Inventory and equipment-loan app for the Divergency AI robotics lab, with the same interface running locally on Python and SQLite or online on Netlify.</li>
+      <li><a href="https://ajuliettealturas.com">Ajuliette Alturas</a> — Commercial portfolio of certified work-at-height courses.</li>
+      <li><a href="https://www.smedtech.com.co">SMED Technology Website</a> — Design and development of the SMED Technology website, featuring contact, e-commerce, and process integration through GLPI.</li>
+      <li><a href="https://github.com/DiegoWhite99/ETL">ETL — Data Analysis Pipeline</a> — An ETL pipeline built with Python and SQL to extract, transform, and load data for analysis — automating cleanup and reporting over structured datasets.</li>
+      <li><a href="https://github.com/DiegoWhite99/Investigacion_Operaciones">Operations research: technician scheduling</a> — Optimization model that assigns maintenance jobs to technicians by skill and workload, with sensitivity analysis in Jupyter.</li>
+      <li><a href="https://github.com/DiegoWhite99/Kenko-Wellness">Kenko Wellness</a> — Web platform for a health and martial-arts wellness project, built with Laravel (Blade) — memberships, class scheduling, and a clean member-facing experience.</li>
+      <li><a href="https://github.com/DiegoWhite99/ChatBoot-Smed">SMED Chatbot</a> — A conversational chatbot for SMED Technology that automates customer inquiries and support flows, integrating scripted and AI-assisted responses.</li>
+      <li><a href="https://github.com/DiegoWhite99/Robots-with-Cue-and-Dasch-">Cue and Dash robots</a> — Control of Wonder Workshop Dash and Cue robots from Python, a local web app and AI-driven routines.</li>
+      <li><a href="https://github.com/DiegoWhite99/Banco-C-T">Bank UI — Frontend Simulation</a> — A responsive web interface simulating an online banking dashboard, focused on layout, componentization, and a polished, accessible UI.</li>
     </ul>
     <p><a href="/Diego_Fernando_Castelblanco_CV.pdf">Download CV</a> · <a href="/contact/">Get in touch</a></p>
   </main>

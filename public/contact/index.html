@@ -11,17 +11,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
   <style>
-    :root{--paper:#F1F2EE;--ink:#1C2321;--muted:#555E5A;--line:#B9BDB5;--laser:#C2203A}
-    @media (prefers-color-scheme:dark){:root{--paper:#1A1F1D;--ink:#E4E7E1;--muted:#9AA39E;--line:#333A37;--laser:#FF5468}}
-    body{font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;max-width:44rem;margin:0 auto;padding:1.5rem 1.5rem 4rem;line-height:1.65;color:var(--ink);background:var(--paper)}
-    a{color:inherit;text-underline-offset:4px}a:hover{color:var(--laser)}
-    :focus-visible{outline:2px solid var(--laser);outline-offset:3px}
-    header{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:3rem}
-    nav a{margin-right:1.25rem;text-decoration:none}nav a:first-child{font-stretch:125%;font-weight:800}
-    h1{font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.015em;margin:0 0 1.5rem}
-    h2{font-size:1.125rem;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:.4rem;margin-top:2.5rem}
-    address{font-style:normal}
-    footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}
+    :root{--bg:#FFFFFF;--surface:#F5F5F7;--ink:#1D1D1F;--muted:#6E6E73;--line:#E5E5EA;--accent:#0099D1}
+    @media (prefers-color-scheme:dark){:root{--bg:#000000;--surface:#161617;--ink:#F5F5F7;--muted:#A1A1A6;--line:#2C2C2E;--accent:#0AD2FF}}
+    body{font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;max-width:44rem;margin:0 auto;padding:1.5rem 1.5rem 4rem;line-height:1.65;color:var(--ink);background:var(--bg)}
+    a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    header{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:3.5rem}
+    nav a{margin-right:1.25rem;text-decoration:none;color:var(--ink)}nav a:hover{color:var(--accent)}nav a:first-child{font-variation-settings:'wdth' 125;font-weight:800}
+    h1{font-variation-settings:'wdth' 125;font-weight:800;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 1.25rem}
+    h1::after{content:"";display:block;width:4rem;height:3px;background:var(--accent);margin-top:1.25rem}
+    h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;margin:3rem 0 .75rem}
+    h3{font-size:1.125rem;font-weight:700;margin:1.75rem 0 .1rem}
+    .when{color:var(--muted);margin:0 0 .4rem;font-size:.95rem}
+    ul{padding-left:1.2rem}li{margin:.35rem 0}li::marker{color:var(--accent)}
+    address{font-style:normal;background:var(--surface);border-radius:1.25rem;padding:1.25rem 1.5rem}
+    footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}footer a{color:var(--muted)}
   </style>
 </head>
 <body>
