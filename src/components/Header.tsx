@@ -1,98 +1,134 @@
-import { Button } from '@/components/ui/button';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Moon, Sun, Globe } from 'lucide-react';
+import { Moon, Sun, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { portfolioConfig } from '@/config/portfolio';
 import { usePortfolioContent } from '@/hooks/use-portfolio-content';
+
+const SECTIONS = ['about', 'stack', 'projects', 'skills', 'contact'] as const;
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
   const { personal } = usePortfolioContent();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  // Mobile menu: close on Escape, on resize to desktop, and lock page scroll while open.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    const onResize = () => window.innerWidth >= 768 && setMenuOpen(false);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [menuOpen]);
+
+  const nextLanguage = language === 'en' ? 'es' : 'en';
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-background/80 backdrop-blur-md border-b border-border shadow-soft' 
-          : 'bg-transparent'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        isScrolled || menuOpen ? 'border-b border-border/60 bg-background/70 backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center space-x-3">
-            {/* Avatar */}
-            <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/20">
-              <img 
-                src={personal.profilePhoto} 
-                alt={personal.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            
-            {/* Text Logo */}
-            <div className="font-bold text-xl bg-gradient-primary bg-clip-text text-transparent">
-              {personal.name}
-            </div>
-          </div>
+      <div className="container mx-auto flex h-16 items-center justify-between gap-6 px-6">
+        <a href="#home" className="group flex items-center gap-3">
+          <img
+            src={personal.profilePhoto}
+            alt=""
+            className="h-8 w-8 rounded-full border-2 border-primary/40 object-cover transition-colors group-hover:border-primary"
+          />
+          <span className="type-wide whitespace-nowrap text-[0.8rem] font-extrabold tracking-tight sm:text-[0.95rem]">{personal.name}</span>
+        </a>
 
-          {/* Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {['home', 'about', 'projects', 'skills', 'contact'].map((section) => (
-              <button
-                key={section}
-                onClick={() => scrollToSection(section)}
-                className="text-foreground/80 hover:text-foreground transition-colors duration-200 font-medium"
-              >
-                {t(`nav.${section}`)}
-              </button>
-            ))}
-          </nav>
+        <nav aria-label="Main" className="hidden items-center gap-7 text-[0.95rem] md:flex">
+          {SECTIONS.map((section) => (
+            <a key={section} href={`#${section}`} className="relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-primary hover:after:scale-x-100">
+              {t(`nav.${section}`)}
+            </a>
+          ))}
+        </nav>
 
-          {/* Controls */}
-          <div className="flex items-center space-x-3">
-            {/* Language Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}
-              className="flex items-center space-x-1"
-            >
-              <Globe className="h-4 w-4" />
-              <span className="text-sm font-medium">{language.toUpperCase()}</span>
-            </Button>
-
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-              className="flex items-center"
-            >
-              {theme === 'light' ? (
-                <Moon className="h-4 w-4" />
-              ) : (
-                <Sun className="h-4 w-4" />
-              )}
-            </Button>
-          </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setLanguage(nextLanguage)}
+            aria-label={language === 'en' ? 'Cambiar a español' : 'Switch to English'}
+            className="h-9 rounded-sm px-2.5 text-sm font-semibold transition-colors hover:bg-foreground/10"
+          >
+            {nextLanguage.toUpperCase()}
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Dark theme' : 'Light theme'}
+            className="grid h-9 w-9 place-items-center rounded-sm transition-colors hover:bg-foreground/10"
+          >
+            {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? t('nav.close') : t('nav.menu')}
+            className="grid h-9 w-9 place-items-center rounded-sm transition-colors hover:bg-foreground/10 md:hidden"
+          >
+            <span className="relative h-5 w-5">
+              <Menu className={`absolute inset-0 h-5 w-5 transition-all duration-300 ${menuOpen ? 'rotate-90 scale-50 opacity-0' : ''}`} />
+              <X className={`absolute inset-0 h-5 w-5 transition-all duration-300 ${menuOpen ? '' : '-rotate-90 scale-50 opacity-0'}`} />
+            </span>
+          </button>
         </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        hidden={!menuOpen}
+        className="h-[calc(100dvh-4rem)] overflow-y-auto bg-background/80 backdrop-blur-xl backdrop-saturate-150 md:hidden"
+      >
+        <nav aria-label="Mobile" className="container mx-auto px-6 pb-10 pt-6">
+          <ul>
+            {(['home', ...SECTIONS] as const).map((section, i) => (
+              <li
+                key={section}
+                className="mobile-menu-item border-b border-border/70"
+                style={{ animationDelay: `${i * 45}ms` }}
+              >
+                <a
+                  href={`#${section}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-4 text-[1.75rem] font-bold tracking-[-0.02em] transition-colors hover:text-primary"
+                >
+                  {t(`nav.${section}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {personal.cvUrl && (
+            <a
+              href={personal.cvUrl}
+              download
+              className="mobile-menu-item mt-8 inline-flex rounded-full bg-foreground px-6 py-3 font-semibold text-background transition-colors hover:bg-primary hover:text-primary-foreground"
+              style={{ animationDelay: `${(SECTIONS.length + 1) * 45}ms` }}
+            >
+              {t('home.downloadCv')}
+            </a>
+          )}
+        </nav>
       </div>
     </header>
   );

@@ -8,11 +8,20 @@
   <link rel="canonical" href="https://diegowhite99.netlify.app/terms/" />
   <link rel="alternate" type="text/markdown" href="/terms/index.md" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
   <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;line-height:1.65;color:#1f2937;background:#fff}
-    @media (prefers-color-scheme:dark){body{color:#e5e7eb;background:#0f172a}a{color:#93c5fd}}
-    nav a{margin-right:1rem}
-    h1{line-height:1.2}
+    :root{--paper:#F1F2EE;--ink:#1C2321;--muted:#555E5A;--line:#B9BDB5;--laser:#C2203A}
+    @media (prefers-color-scheme:dark){:root{--paper:#1A1F1D;--ink:#E4E7E1;--muted:#9AA39E;--line:#333A37;--laser:#FF5468}}
+    body{font-family:Archivo,system-ui,sans-serif;font-size:1.0625rem;max-width:44rem;margin:0 auto;padding:1.5rem 1.5rem 4rem;line-height:1.65;color:var(--ink);background:var(--paper)}
+    a{color:inherit;text-underline-offset:4px}a:hover{color:var(--laser)}
+    :focus-visible{outline:2px solid var(--laser);outline-offset:3px}
+    header{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:3rem}
+    nav a{margin-right:1.25rem;text-decoration:none}nav a:first-child{font-stretch:125%;font-weight:800}
+    h1{font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:800;font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.015em;margin:0 0 1.5rem}
+    h2{font-size:1.125rem;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:.4rem;margin-top:2.5rem}
+    address{font-style:normal}
+    footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}
   </style>
 </head>
 <body>

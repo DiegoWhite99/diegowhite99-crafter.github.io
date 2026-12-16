@@ -1,141 +1,98 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
-All colors MUST be HSL.
-*/
+/*
+ * Design system: minimal black and white with one SMED cyan-blue accent.
+ * --unknown is the blueprint band (hero, contact) with a fine grid.
+ * All colors are HSL triplets.
+ */
 
 @layer base {
   :root {
-    /* Minimalist blue palette */
-    --background: 210 40% 98%;
-    --foreground: 210 20% 12%;
+    --background: 0 0% 100%;        /* white */
+    --foreground: 240 3% 12%;       /* #1D1D1F */
+    --surface: 240 11% 96%;         /* #F5F5F7 alternate sections and tiles */
+    --unknown: 240 11% 96%;         /* hero blueprint paper */
+    --grid-line: 197 80% 45% / 0.10;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 20% 12%;
-
+    --card-foreground: 240 3% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 12%;
+    --popover-foreground: 240 3% 12%;
 
-    /* Blue as primary */
-    --primary: 210 100% 50%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 196 100% 41%;        /* SMED cyan-blue #0099D1 */
+    --primary-foreground: 0 0% 100%;
 
-    /* Light backgrounds with subtle blue tint */
-    --secondary: 210 15% 95%;
-    --secondary-foreground: 210 20% 12%;
+    --secondary: 240 11% 96%;
+    --secondary-foreground: 240 3% 12%;
 
-    /* Muted with blue undertones */
-    --muted: 210 12% 94%;
-    --muted-foreground: 210 10% 40%;
+    --muted: 240 11% 96%;
+    --muted-foreground: 240 2% 44%; /* #6E6E73 */
 
-    /* Accent blue for contrast */
-    --accent: 210 100% 45%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 196 100% 95%;
+    --accent-foreground: 196 100% 25%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 210 100% 50%;
+    --border: 240 6% 87%;
+    --input: 240 5% 75%;
+    --ring: 196 100% 41%;
 
-    /* Grid backdrop line color (H S L / A) */
-    --grid-line: 214 45% 55% / 0.18;
+    --radius: 0.75rem;
 
-    /* Blue tech gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(210 100% 45%), hsl(220 100% 50%));
-    --gradient-accent: linear-gradient(135deg, hsl(210 100% 50%), hsl(200 100% 55%));
-    --gradient-subtle: linear-gradient(180deg, hsl(210 40% 98%), hsl(210 15% 95%));
-    --gradient-tech: linear-gradient(135deg, hsl(210 100% 45%), hsl(200 100% 50%));
-    --gradient-matrix: linear-gradient(135deg, hsl(210 20% 12%), hsl(210 100% 50%));
-
-    /* Blue-tinted shadows */
-    --shadow-soft: 0 2px 20px -5px hsl(210 100% 50% / 0.15);
-    --shadow-medium: 0 8px 30px -8px hsl(210 100% 50% / 0.2);
-    --shadow-large: 0 20px 40px -12px hsl(210 100% 50% / 0.25);
-
-    /* Smooth transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 3% 12%;
+    --sidebar-primary: 240 3% 12%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 11% 96%;
+    --sidebar-accent-foreground: 240 3% 12%;
+    --sidebar-border: 240 6% 87%;
+    --sidebar-ring: 196 100% 41%;
   }
 
   .dark {
-    /* Minimalist dark mode with blue */
-    --background: 210 20% 8%;
-    --foreground: 210 40% 95%;
+    --background: 0 0% 0%;          /* black */
+    --foreground: 240 11% 96%;
+    --surface: 240 2% 9%;           /* #161617 */
+    --unknown: 220 20% 4%;
+    --grid-line: 193 100% 55% / 0.09;
 
-    --card: 210 20% 12%;
-    --card-foreground: 210 40% 95%;
+    --card: 240 2% 9%;
+    --card-foreground: 240 11% 96%;
+    --popover: 240 2% 9%;
+    --popover-foreground: 240 11% 96%;
 
-    --popover: 210 20% 12%;
-    --popover-foreground: 210 40% 95%;
+    --primary: 192 100% 52%;        /* bright SMED cyan */
+    --primary-foreground: 0 0% 0%;
 
-    /* Bright blue for dark backgrounds */
-    --primary: 210 100% 55%;
-    --primary-foreground: 210 20% 8%;
+    --secondary: 240 2% 12%;
+    --secondary-foreground: 240 11% 96%;
 
-    --secondary: 210 30% 15%;
-    --secondary-foreground: 210 40% 95%;
+    --muted: 240 2% 12%;
+    --muted-foreground: 240 3% 62%;
 
-    --muted: 210 25% 14%;
-    --muted-foreground: 210 50% 65%;
+    --accent: 195 60% 13%;
+    --accent-foreground: 192 100% 70%;
 
-    /* Accent blue for dark mode */
-    --accent: 210 100% 60%;
-    --accent-foreground: 210 20% 8%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Blue dark gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(210 100% 50%), hsl(220 100% 55%));
-    --gradient-accent: linear-gradient(135deg, hsl(210 100% 55%), hsl(200 100% 60%));
-    --gradient-subtle: linear-gradient(180deg, hsl(210 20% 8%), hsla(210 30% 20%, 0.63));
-    --gradient-tech: linear-gradient(135deg, hsl(210 100% 50%), hsl(200 100% 55%));
-    --gradient-matrix: linear-gradient(135deg, hsl(210 20% 8%), hsl(210 40% 95%));
+    --border: 240 3% 18%;
+    --input: 240 3% 30%;
+    --ring: 192 100% 52%;
 
-    /* Glowing blue shadows */
-    --shadow-soft: 0 2px 20px -5px hsl(210 100% 55% / 0.3);
-    --shadow-medium: 0 8px 30px -8px hsl(210 100% 55% / 0.4);
-    --shadow-large: 0 20px 40px -12px hsl(210 100% 55% / 0.5);
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-
-    /* Grid backdrop line color (H S L / A) */
-    --grid-line: 210 90% 62% / 0.14;
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 240 11% 96%;
+    --sidebar-primary: 240 11% 96%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 240 2% 12%;
+    --sidebar-accent-foreground: 240 11% 96%;
+    --sidebar-border: 240 3% 18%;
+    --sidebar-ring: 192 100% 52%;
   }
 }
 
@@ -144,129 +101,303 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: 'tnum' 0;
     overflow-x: hidden;
   }
 
-  /*
-   * Grid background.
-   * NOTE: this must live on the page wrapper (.page-grid in Index.tsx), not on
-   * <body>. The app root renders an opaque `min-h-screen bg-background` wrapper
-   * that fully covers the viewport, so a body background is never visible.
-   */
-  .page-grid {
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Expanded display type: the identity of the page. */
+  .type-wide {
+    font-stretch: 125%;
+    font-variation-settings: 'wdth' 125;
+    letter-spacing: -0.015em;
+  }
+
+  /* Apple-style section headline: big, tight, centered */
+  .section-title {
+    @apply text-[2.5rem] font-bold leading-[1.05] md:text-[3.75rem];
+    letter-spacing: -0.035em;
+  }
+  .section-lead {
+    @apply mx-auto mt-4 max-w-[40ch] text-balance text-[1.25rem] leading-snug text-muted-foreground md:text-[1.5rem];
+    letter-spacing: -0.01em;
+  }
+
+  /* Bento tile */
+  .tile {
+    @apply rounded-[1.75rem] bg-surface;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px) scale(0.98);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal[data-in-view='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .text-link {
+    @apply underline decoration-1 underline-offset-4 transition-colors hover:text-primary hover:decoration-2;
+  }
+}
+
+@layer components {
+  /* Section titles: a laser line sweeps across and leaves the text behind. */
+  .scan-title {
     position: relative;
-    background-color: hsl(var(--background));
+    width: fit-content;
+    margin-inline: auto;
+    clip-path: inset(-0.2em 100% -0.2em 0);
+  }
+  .scan-title::after {
+    content: '';
+    position: absolute;
+    top: -0.1em;
+    bottom: -0.1em;
+    left: 0;
+    width: 3px;
+    transform: translateX(-100%);
+    background: hsl(var(--primary));
+    box-shadow: 0 0 14px 2px hsl(var(--primary) / 0.55);
+    opacity: 0;
+  }
+  .scan-title[data-in-view='true'] {
+    animation: scan-reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  .scan-title[data-in-view='true']::after {
+    animation: scan-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  /* 3D tilt for project images */
+  .tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+  .tilt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s;
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgb(255 255 255 / 0.28), transparent 55%);
+  }
+  .tilt:hover::after {
+    opacity: 1;
+  }
+
+  /* Terminal sits in 3D space and straightens on hover */
+  .terminal-3d {
+    perspective: 1400px;
+  }
+  .terminal-window {
+    transform: rotateY(-9deg) rotateX(4deg);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .terminal-3d:hover .terminal-window,
+  .terminal-3d:focus-within .terminal-window {
+    transform: none;
+  }
+  .terminal-caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    animation: caret 1s steps(1) infinite;
+  }
+
+  /* Skill cells fill one after another when the section comes into view */
+  .cell-fill {
+    transform: scale(0.2);
+    opacity: 0.3;
+  }
+  [data-in-view='true'] .cell-fill {
+    animation: cell-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* Blueprint grid with a spotlight that follows the pointer */
+  .blueprint {
+    position: relative;
+    background-color: hsl(var(--unknown));
     background-image:
       linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px),
       linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
-    background-size: 56px 56px;
-    background-position: -1px -1px;
-    background-attachment: fixed;
+    background-size: 48px 48px;
   }
-
-  /* Soft radial fade so the grid reads as a subtle backdrop, not a hard net */
-  .page-grid::before {
+  .blueprint::before {
     content: '';
-    position: fixed;
+    position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
-    background: radial-gradient(
-      ellipse at 50% 0%,
-      transparent 0%,
-      hsl(var(--background) / 0.35) 70%,
-      hsl(var(--background) / 0.75) 100%
-    );
+    background-image:
+      linear-gradient(to right, hsl(var(--primary) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--primary) / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(circle 220px at var(--mx, -999px) var(--my, -999px), #000, transparent);
+    mask-image: radial-gradient(circle 220px at var(--mx, -999px) var(--my, -999px), #000, transparent);
   }
-
-  .page-grid > * {
+  .blueprint > * {
     position: relative;
-    z-index: 1;
   }
 
-  /* Smooth Transitions */
-  a, button {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Icon tiles: outline at rest, filled blue on hover */
+  .icon-tile {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full border border-foreground/15 text-primary transition-colors duration-200;
+  }
+  .group:hover .icon-tile,
+  .icon-tile:hover {
+    @apply border-primary bg-primary text-primary-foreground;
   }
 
-  /* Button Glow on Hover */
-  button:hover {
-    box-shadow: 0 0 20px hsl(210 100% 50% / 0.4);
+  .mobile-menu-item {
+    animation: menu-item-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  /* Input Focus */
-  input:focus {
-    box-shadow: 0 0 10px hsl(210 100% 50% / 0.3);
+  .animate-label-in {
+    display: inline-block;
+    animation: label-in 0.5s ease-out;
   }
+}
 
-  /* Icon transitions */
-  svg {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
+@keyframes scan-reveal {
+  to { clip-path: inset(-0.2em -20px -0.2em 0); }
+}
+@keyframes scan-line {
+  0% { left: 0; opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+@keyframes cell-in {
+  to { transform: scale(1); opacity: 1; }
+}
+/* Leonardo-style sketch beside the hero point cloud */
+.sk {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-ink {
+  stroke: hsl(var(--foreground) / 0.78);
+  stroke-width: 1.25;
+}
+.sk-fine {
+  stroke: hsl(var(--foreground) / 0.42);
+  stroke-width: 0.7;
+}
+.sk-accent {
+  stroke: hsl(var(--primary));
+  stroke-width: 1.9;
+}
+.sk-ink,
+.sk-fine,
+.sk-accent {
+  stroke-dasharray: 1 1.01;
+  stroke-dashoffset: 1;
+  animation: sk-draw var(--d) cubic-bezier(0.45, 0.05, 0.3, 1) var(--t) forwards;
+}
+.sk-guide {
+  stroke: hsl(var(--primary) / 0.55);
+  stroke-width: 0.7;
+  stroke-dasharray: 3 4;
+  opacity: 0;
+  animation: sk-fade 0.7s ease var(--t) forwards;
+}
+.sk-dot {
+  fill: hsl(var(--primary));
+  opacity: 0;
+  animation: sk-fade 0.35s ease var(--t) forwards;
+}
+.sk-text {
+  fill: hsl(var(--foreground) / 0.72);
+  font: italic 15px Georgia, 'Times New Roman', serif;
+}
+/* The text is mirrored, so its local left edge is the right edge on screen:
+   it appears right to left, the way Leonardo wrote. */
+.sk-reveal {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: sk-reveal var(--d) linear var(--t) forwards;
+}
+.sk-gear {
+  animation: sk-spin var(--p) linear var(--t) infinite;
+}
+.sketch {
+  animation: sk-fade 0.4s ease both;
+}
 
-  a:hover svg {
-    transform: translateY(-3px);
-    filter: drop-shadow(0 5px 15px hsl(210 100% 50% / 0.3));
-  }
 
-  /* Floating image effect */
-  img[alt="Profile"] {
-    animation: float 3s ease-in-out infinite;
-  }
+@keyframes sk-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sk-fade {
+  to { opacity: 1; }
+}
+@keyframes sk-reveal {
+  to { transform: scaleX(1); }
+}
+@keyframes sk-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes label-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
 
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  /* Subtle continuous drift of the grid backdrop */
-  .page-grid {
-    animation: gridDrift 40s linear infinite;
-  }
-
-  @keyframes gridDrift {
-    from { background-position: -1px -1px, -1px -1px; }
-    to   { background-position: 55px 55px, 55px 55px; }
-  }
-
-  /* Animated gradient on gradient-clipped headings */
-  .bg-gradient-primary.bg-clip-text,
-  .bg-gradient-accent.bg-clip-text {
-    background-size: 200% 200%;
-    animation: gradientShift 8s ease infinite;
-  }
-
-  @keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
-  }
-
-  /* Skill bars grow into place; defaults to full width if animation is off */
-  .skill-bar-fill {
-    transform-origin: left center;
-    animation: growBar 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  @keyframes growBar {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-  }
-
-  /* Respect users who prefer reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    .page-grid,
-    .bg-gradient-primary.bg-clip-text,
-    .bg-gradient-accent.bg-clip-text,
-    .skill-bar-fill,
-    .animate-fade-in,
-    img[alt="Profile"] {
-      animation: none !important;
-    }
-  }
+@media (prefers-reduced-motion: reduce) {
+  .scan-title { clip-path: none; }
+  .scan-title::after { display: none; }
+  .cell-fill { transform: none; opacity: 1; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .terminal-window { transform: none; }
+  .sk-ink, .sk-fine, .sk-accent { animation: none; stroke-dashoffset: 0; }
+  .sk-guide, .sk-dot, .sketch { animation: none; opacity: 1; }
+  .sk-reveal { animation: none; transform: none; }
+  .sk-gear { animation: none; }
 }

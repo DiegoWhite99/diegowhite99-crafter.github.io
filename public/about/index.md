@@ -22,4 +22,4 @@ My journey in software development started with a curiosity about how systems an
 - [SMED Chatbot](https://github.com/DiegoWhite99/ChatBoot-Smed) — automated customer inquiries and support flows.
 - [Bank UI — Frontend Simulation](https://github.com/DiegoWhite99/Banco-C-T) — responsive online banking dashboard interface.
 
-[Download CV](https://drive.google.com/file/d/11uOBl2ulEVZqe71xG5nPw0Mq2UtiyItg/view?usp=drive_link) · [Get in touch](https://diegowhite99.netlify.app/contact/)
+[Download CV](https://diegowhite99.netlify.app/Diego_Fernando_Castelblanco_CV.pdf) · [Get in touch](https://diegowhite99.netlify.app/contact/)

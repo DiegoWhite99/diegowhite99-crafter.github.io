@@ -3,7 +3,7 @@
 Systems Engineer with experience in frontend and backend web development, IT support, Linux systems administration, databases, and automation. Currently working as an AI Agent at Divergency IA – CUN, developing applied robotics and AI projects with ROS 2, computer vision (ORB-SLAM3), and conversational AI integrated into robotic platforms (Unitree Go2).
 
 - Website: https://diegowhite99.netlify.app/
-- CV: https://drive.google.com/file/d/11uOBl2ulEVZqe71xG5nPw0Mq2UtiyItg/view?usp=drive_link
+- CV: https://diegowhite99.netlify.app/Diego_Fernando_Castelblanco_CV.pdf
 - Location: Bogotá, Colombia
 - Languages: Spanish, English
 

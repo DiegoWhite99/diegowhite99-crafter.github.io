@@ -1,74 +1,91 @@
+import { Monitor, Server, Wrench, Bot, type LucideIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Card, CardContent } from '@/components/ui/card';
 import { usePortfolioContent } from '@/hooks/use-portfolio-content';
+import { useInView } from '@/hooks/use-in-view';
+import { Reveal, SectionHeader } from '@/components/motion';
+import { TechIcon } from '@/components/TechIcon';
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  frontend: Monitor,
+  backend: Server,
+  tools: Wrench,
+  roboticsai: Bot,
+};
+
+// Level drawn as 10 cells that fill in when the tile scrolls into view.
+function LevelCells({ level, delay = 0 }: { level: number; delay?: number }) {
+  const filled = Math.max(0, Math.min(10, Math.round(level / 10)));
+  return (
+    <span role="img" aria-label={`${filled}/10`} className="flex gap-[3px]">
+      {Array.from({ length: 10 }, (_, i) => (
+        <span
+          key={i}
+          className={`h-2.5 w-2.5 rounded-[2px] ${i < filled ? 'cell-fill bg-primary' : 'bg-foreground/10'}`}
+          style={i < filled ? { animationDelay: `${delay + i * 45}ms` } : undefined}
+        />
+      ))}
+    </span>
+  );
+}
+
+function CategoryTile({ title, icon: Icon, skills, index }: {
+  title: string;
+  icon: LucideIcon;
+  skills: { name: string; level: number }[];
+  index: number;
+}) {
+  const [ref, inView] = useInView<HTMLDivElement>(0.25);
+  return (
+    <Reveal delay={(index % 2) * 100} className="rounded-[1.75rem] bg-background p-6 md:p-8">
+      <div ref={ref} data-in-view={inView}>
+        <h3 className="flex items-center gap-3 text-[1.25rem] font-bold tracking-[-0.02em]">
+          <span className="icon-tile h-10 w-10">
+            <Icon className="h-5 w-5" />
+          </span>
+          {title}
+        </h3>
+        <ul className="mt-5">
+          {skills.map((skill, si) => (
+            <li
+              key={skill.name}
+              className="group/tech -mx-3 flex items-center justify-between gap-6 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface"
+            >
+              <span className="flex items-center gap-3 font-medium">
+                <TechIcon name={skill.name} className="h-5 w-5" />
+                {skill.name}
+              </span>
+              <LevelCells level={skill.level} delay={si * 70} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Reveal>
+  );
+}
 
 export function Skills() {
   const { t } = useLanguage();
   const { skills } = usePortfolioContent();
 
+  const categoryKey = (title: string) => title.toLowerCase().replace(/\s+/g, '').replace(/&/g, '');
+
   return (
-    <section id="skills" className="py-20 bg-background">
+    <section id="skills" className="bg-surface py-24 md:py-32">
       <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
-              {t('skills.title')}
-            </h2>
-          </div>
+        <SectionHeader title={t('skills.title')} lead={t('skills.lead')} />
 
-          {/* Skills Categories */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {skills.categories.map((category, categoryIndex) => (
-              <Card 
-                key={categoryIndex}
-                className="group hover:shadow-medium transition-all duration-300 hover:scale-[1.02] border-border/50"
-              >
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-6 text-center bg-gradient-accent bg-clip-text text-transparent">
-                    {t(`skills.${category.title.toLowerCase().replace(/\s+/g, '').replace(/&/g, '')}`)}
-                  </h3>
-                  
-                  <div className="space-y-4">
-                    {category.skills.map((skill, skillIndex) => (
-                      <div key={skillIndex} className="space-y-2">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium text-foreground">{skill.name}</span>
-                          <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                        </div>
-                        <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
-                          <div
-                            className="skill-bar-fill bg-gradient-accent h-2 rounded-full"
-                            style={{
-                              width: `${skill.level}%`,
-                              animationDelay: `${skillIndex * 0.08}s`
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Technology Icons/Badges */}
-          <div className="mt-16">
-            <div className="flex flex-wrap justify-center gap-6">
-              {skills.technologies.map((tech, index) => (
-                <div 
-                  key={index}
-                  className="px-4 py-2 bg-card border border-border rounded-lg shadow-soft hover:shadow-medium transition-all duration-300 hover:scale-105 group"
-                >
-                  <span className="font-medium text-sm group-hover:text-primary transition-colors duration-200">
-                    {tech}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-2">
+          {skills.categories.map((category, ci) => (
+            <CategoryTile
+              key={category.title}
+              index={ci}
+              title={t(`skills.${categoryKey(category.title)}`)}
+              icon={CATEGORY_ICONS[categoryKey(category.title)] ?? Wrench}
+              skills={category.skills}
+            />
+          ))}
         </div>
+        <p className="mt-8 text-center text-[0.875rem] text-muted-foreground">{t('skills.levelHint')}</p>
       </div>
     </section>
   );

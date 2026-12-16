@@ -1,106 +1,91 @@
+import { Github, Linkedin, Mail, ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Github, Linkedin, Mail, ArrowDown } from 'lucide-react';
 import { portfolioConfig } from '@/config/portfolio';
 import { usePortfolioContent } from '@/hooks/use-portfolio-content';
+import { PointCloud } from '@/components/PointCloud';
+import { trackSpotlight } from '@/components/motion';
 
 export function Hero() {
   const { t } = useLanguage();
   const { contact } = portfolioConfig;
   const { personal } = usePortfolioContent();
 
-  const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const socials = [
+    { href: contact.social.github, label: 'GitHub', icon: Github, external: true },
+    { href: contact.social.linkedin, label: 'LinkedIn', icon: Linkedin, external: true },
+    { href: `mailto:${contact.email}`, label: 'Email', icon: Mail, external: false },
+  ];
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative bg-gradient-subtle">
-      <div className="container mx-auto px-6 py-20">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-          {/* Text Content */}
-          <div className="flex-1 text-center lg:text-left animate-fade-in">
-            <p className="text-muted-foreground text-lg mb-4 animate-slide-in">
-              {personal.greeting}
+    <section id="home" className="blueprint" onPointerMove={trackSpotlight}>
+      <div className="h-[48vh] min-h-[340px] max-h-[26rem] md:h-[58vh] md:min-h-[420px] md:max-h-[40rem]">
+        <PointCloud
+          label={t('home.mapLabel')}
+          shapeNames={[t('home.shape.code'), t('home.shape.neural'), t('home.shape.server'), t('home.shape.room')]}
+        />
+      </div>
+
+      <div className="container mx-auto px-6 pb-16 pt-6 md:pb-20">
+        <h1 className="type-wide text-[2.6rem] font-extrabold leading-[0.95] sm:text-[3.6rem] lg:text-[clamp(4rem,7.4vw,7rem)]">
+          {personal.name}
+        </h1>
+        <div className="mt-5 h-[3px] w-16 bg-primary" aria-hidden />
+
+        <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div className="max-w-[38rem]">
+            <p className="text-balance text-[1.3125rem] font-semibold leading-snug">
+              {personal.title}. {personal.subtitle}.
             </p>
-            <h1 className="text-5xl lg:text-7xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent animate-slide-in">
-              {personal.name}
-            </h1>
-            <h2 className="text-2xl lg:text-3xl font-semibold text-foreground/90 mb-6 animate-slide-in">
-              {personal.title}
-            </h2>
-            <p className="text-xl text-muted-foreground mb-8 max-w-2xl animate-slide-in">
-              {personal.subtitle}
-            </p>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-fade-in">
-              <Button 
-                onClick={scrollToContact}
-                className="bg-gradient-accent hover:opacity-90 text-accent-foreground border-0 shadow-medium transition-all duration-300 hover:scale-105"
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">{t('home.mapCaption')}</p>
+          </div>
+
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="rounded-full px-7 bg-foreground font-semibold text-background hover:bg-primary hover:text-primary-foreground"
               >
-                {t('home.cta')}
+                <a href="#contact">{t('home.cta')}</a>
               </Button>
               {personal.cvUrl && (
-                <Button 
-                  variant="outline" 
-                  className="border-primary/20 hover:bg-primary/5"
+                <Button
                   asChild
+                  size="lg"
+                  variant="outline"
+                  className="rounded-full px-7 border-foreground bg-transparent font-semibold hover:border-primary hover:bg-transparent hover:text-primary"
                 >
-                  <a href={personal.cvUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={personal.cvUrl} download>
                     {t('home.downloadCv')}
                   </a>
                 </Button>
               )}
             </div>
-
-            {/* Social Links */}
-            <div className="flex justify-center lg:justify-start space-x-6 animate-fade-in">
-              <a 
-                href={contact.social.github} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors duration-200 hover:scale-110 transform"
-              >
-                <Github className="h-6 w-6" />
-              </a>
-              <a 
-                href={contact.social.linkedin} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors duration-200 hover:scale-110 transform"
-              >
-                <Linkedin className="h-6 w-6" />
-              </a>
-              <a 
-                href={`mailto:${contact.email}`}
-                className="text-muted-foreground hover:text-primary transition-colors duration-200 hover:scale-110 transform"
-              >
-                <Mail className="h-6 w-6" />
-              </a>
-            </div>
-          </div>
-
-          {/* Profile Image */}
-          <div className="flex-1 flex justify-center lg:justify-end animate-fade-in">
-            <div className="relative">
-              <div className="w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden shadow-large animate-float">
-                <img 
-                  src={personal.profilePhoto} 
-                  alt={personal.name} 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-accent rounded-full opacity-20 animate-float" style={{ animationDelay: '1s' }}></div>
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-primary rounded-full opacity-30 animate-float" style={{ animationDelay: '2s' }}></div>
+            <div className="flex gap-3">
+              {socials.map(({ href, label, icon: Icon, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="icon-tile hover:-translate-y-0.5"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ArrowDown className="h-6 w-6 text-muted-foreground" />
-        </div>
+        <a
+          href="#about"
+          aria-label={t('nav.about')}
+          className="mx-auto mt-12 hidden h-10 w-10 place-items-center rounded-full border border-foreground/20 text-muted-foreground transition-colors hover:border-primary hover:text-primary md:grid"
+        >
+          <ArrowDown className="h-4 w-4 animate-bounce" />
+        </a>
       </div>
     </section>
   );

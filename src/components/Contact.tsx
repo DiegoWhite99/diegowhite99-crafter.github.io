@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import emailjs from 'emailjs-com';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Mail, MapPin, Phone, Github, Linkedin } from 'lucide-react';
 import { portfolioConfig } from '@/config/portfolio';
+import { Mail, MapPin, Phone, Github, Linkedin } from 'lucide-react';
+import { Reveal, SectionHeader, trackSpotlight } from '@/components/motion';
 
 export function Contact() {
   const { t } = useLanguage();
@@ -106,142 +106,118 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-muted/30">
+    <section id="contact" className="blueprint py-24 md:py-32" onPointerMove={trackSpotlight}>
       <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
-              {t('contact.title')}
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              {t('contact.description')}
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-2xl font-bold mb-6">{t('contact.getInTouch')}</h3>
-                <div className="space-y-4">
-                  {contactInfo.map((info, index) => {
-                    const Icon = info.icon;
-                    const content = (
-                      <div className="flex items-center space-x-4 p-4 rounded-lg hover:bg-card transition-colors duration-200">
-                        <div className="flex items-center justify-center w-12 h-12 bg-gradient-accent rounded-lg">
-                          <Icon className="h-6 w-6 text-accent-foreground" />
-                        </div>
-                        <div>
-                          <p className="font-medium">{info.label}</p>
-                          <p className="text-muted-foreground">{info.value}</p>
-                        </div>
-                      </div>
-                    );
-
-                    return info.href ? (
-                      <a key={index} href={info.href} className="block">
-                        {content}
+        <SectionHeader title={t('contact.title')} lead={t('contact.description')} />
+        <div className="mx-auto mt-14 grid max-w-5xl gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
+          <Reveal className="rounded-[1.75rem] bg-background p-7 md:p-9">
+            <ul className="space-y-2">
+              {contactInfo.map(({ icon: Icon, label, value, href }) => {
+                const body = (
+                  <>
+                    <span className="icon-tile">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-[0.875rem] text-muted-foreground">{label}</span>
+                      <span className="block break-all font-semibold">{value}</span>
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={label}>
+                    {href ? (
+                      <a href={href} className="group flex items-center gap-4 rounded p-2 -mx-2 transition-colors hover:bg-surface">
+                        {body}
                       </a>
                     ) : (
-                      <div key={index}>{content}</div>
-                    );
-                  })}
-                </div>
-              </div>
+                      <div className="group flex items-center gap-4 p-2 -mx-2">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
 
-              {/* Social Links */}
-              <div>
-                <h4 className="text-lg font-semibold mb-4">{t('contact.followMe')}</h4>
-                <div className="flex space-x-4">
-                  {socialLinks.map((social, index) => {
-                    const Icon = social.icon;
-                    return (
-                      <a
-                        key={index}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center w-12 h-12 bg-card border border-border rounded-lg hover:bg-primary hover:text-primary-foreground transition-all duration-200 hover:scale-110"
-                      >
-                        <Icon className="h-5 w-5" />
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
+            <p className="mt-8 text-[0.875rem] text-muted-foreground">{t('contact.followMe')}</p>
+            <div className="mt-3 flex gap-3">
+              {socialLinks.map(({ icon: Icon, label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="icon-tile hover:-translate-y-0.5"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          </Reveal>
+
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-6 rounded-[1.75rem] bg-background p-7 shadow-[0_30px_60px_-30px_hsl(var(--primary)/0.45)] md:p-9"
+            {...{
+              toolname: 'send_contact_message',
+              tooldescription:
+                'Send a message to Diego Castelblanco through the portfolio contact form. Requires the sender name, a valid reply email and the message text.',
+            }}
+          >
+            <div>
+              <label htmlFor="name" className="mb-2 block text-[0.9375rem] font-semibold">
+                {t('contact.name')}
+              </label>
+              <Input
+                id="name"
+                name="name"
+                autoComplete="name"
+                value={formData.name}
+                onChange={handleInputChange}
+                required
+                className="h-12 rounded-xl bg-surface text-base border-transparent focus-visible:bg-background"
+                placeholder={t('contact.namePlaceholder')}
+              />
             </div>
 
-            {/* Contact Form */}
-            <Card className="shadow-large border-border/50">
-              <CardContent className="p-8">
-                <form
-                  onSubmit={handleSubmit}
-                  className="space-y-6"
-                  {...{
-                    toolname: 'send_contact_message',
-                    tooldescription:
-                      'Send a message to Diego Castelblanco through the portfolio contact form. Requires the sender name, a valid reply email and the message text.',
-                  }}
-                >
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-2">
-                      {t('contact.name')}
-                    </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full"
-                      placeholder={t('contact.namePlaceholder')}
-                    />
-                  </div>
+            <div>
+              <label htmlFor="email" className="mb-2 block text-[0.9375rem] font-semibold">
+                {t('contact.email')}
+              </label>
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                required
+                className="h-12 rounded-xl bg-surface text-base border-transparent focus-visible:bg-background"
+                placeholder={t('contact.emailPlaceholder')}
+              />
+            </div>
 
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">
-                      {t('contact.email')}
-                    </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full"
-                      placeholder={t('contact.emailPlaceholder')}
-                    />
-                  </div>
+            <div>
+              <label htmlFor="message" className="mb-2 block text-[0.9375rem] font-semibold">
+                {t('contact.message')}
+              </label>
+              <Textarea
+                id="message"
+                name="message"
+                value={formData.message}
+                onChange={handleInputChange}
+                required
+                rows={6}
+                className="resize-y rounded-xl bg-surface text-base border-transparent focus-visible:bg-background"
+                placeholder={t('contact.messagePlaceholder')}
+              />
+            </div>
 
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium mb-2">
-                      {t('contact.message')}
-                    </label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      required
-                      rows={5}
-                      className="w-full resize-none"
-                      placeholder={t('contact.messagePlaceholder')}
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-gradient-accent hover:opacity-90 text-accent-foreground border-0 shadow-medium transition-all duration-300 hover:scale-[1.02]"
-                  >
-                    {isSubmitting ? t('contact.sending') : t('contact.send')}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
+            <Button type="submit" size="lg" disabled={isSubmitting} className="h-12 w-full rounded-full bg-foreground font-semibold text-background hover:bg-primary hover:text-primary-foreground">
+              {isSubmitting ? t('contact.sending') : t('contact.send')}
+            </Button>
+          </form>
         </div>
       </div>
     </section>
